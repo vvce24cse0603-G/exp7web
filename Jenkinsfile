@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -11,14 +12,14 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking python application'
-                bat 'python -m py_compile app.py'
+                bat 'py -m py_compile app.py'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Executing automated tests'
-                bat 'python -m unittest app'
+                bat 'py -m unittest app'
             }
         }
     }
